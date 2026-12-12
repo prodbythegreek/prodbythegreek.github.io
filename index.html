@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE GREEK BEAT PROMOTER</title>
+<meta name="description" content="THE GREEK BEAT PROMOTER is a Windows desktop app that turns the producer's own beats into short vertical videos and uploads them to the producer's own YouTube channel.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">The Greek <span>Beat Promoter</span></a>
+  <nav><a href="index.html" aria-current="page">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+</div></header>
+
+<main><div class="wrap">
+<h1>THE GREEK BEAT PROMOTER</h1>
+<p class="lead">A Windows desktop application made by the music producer THE GREEK (“PROD BY THE GREEK”). It turns the producer's own beats into short vertical videos and posts them to the producer's own social media accounts.</p>
+
+<h2>What the app does</h2>
+<ol>
+  <li><strong>Watches a folder</strong> on the computer for new beats (WAV or MP3 files exported from FL Studio).</li>
+  <li><strong>Analyses each beat</strong> on the computer (tempo, energy, drums, bass, melody, drops) and picks its strongest sections.</li>
+  <li><strong>Renders short vertical videos</strong> (1080×1920) locally with FFmpeg, with the producer's own “THE GREEK” branding. No cloud or AI service is used for this.</li>
+  <li><strong>Writes a title, description and hashtags</strong> locally from built-in templates.</li>
+  <li><strong>Uploads the videos on a schedule</strong> to the accounts the user has connected, using each platform's official API, and keeps a local history so the same video is never posted twice.</li>
+</ol>
+<p>The app runs entirely on the user's own Windows PC. There is no website account, no server operated by the developer, and no analytics or advertising.</p>
+
+<h2>Why the app asks for access to your Google account</h2>
+<p>When you click <em>Connect</em> next to YouTube, Google asks you to allow these permissions:</p>
+<table>
+  <tr><th>Permission (scope)</th><th>What the app uses it for</th></tr>
+  <tr><td><code>https://www.googleapis.com/auth/youtube.upload</code><br>Manage your YouTube videos</td>
+      <td>Uploading the rendered beat videos to your channel, with the title, description, tags, category, privacy setting and scheduled publish time you configured.</td></tr>
+  <tr><td><code>https://www.googleapis.com/auth/youtube.readonly</code><br>View your YouTube account</td>
+      <td>(1) Reading your channel's name once, right after you connect, so the app can show which channel is connected and refuse to continue if the account has no channel.<br>(2) Checking the processing and privacy status of the videos that the app itself uploaded, so that it reports a video as published only after YouTube confirms it.</td></tr>
+</table>
+<p>The app does not read your other videos, comments, subscribers, playlists, analytics, e-mail address or any other Google data. Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+
+<div class="box">
+<p><strong>Google API Services User Data Policy.</strong> THE GREEK BEAT PROMOTER's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>THE GREEK BEAT PROMOTER uses YouTube API Services. By using it to connect to YouTube you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+</div>
+
+<h2>Other platforms</h2>
+<p>The app can also post the same videos to Instagram, Facebook and TikTok through their official APIs if the user connects those accounts. No data received from Google or YouTube is sent to those platforms.</p>
+
+<h2>Who can use it</h2>
+<p>THE GREEK BEAT PROMOTER is a personal tool made by THE GREEK to promote the producer's own beats on the producer's own channels. It is not sold, has no paid features and has no user accounts.</p>
+
+<h2>Contact</h2>
+<p>Questions or complaints: <a href="mailto:demisbeatsk.i.booking@gmail.com">demisbeatsk.i.booking@gmail.com</a></p>
+</div></main>
+
+<footer><div class="wrap">
+  © 2026 THE GREEK · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a><br>
+  YouTube is a trademark of Google LLC. This app is not made, endorsed or sponsored by Google or YouTube.
+</div></footer>
+</body>
+</html>

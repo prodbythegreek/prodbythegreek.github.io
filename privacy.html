@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – THE GREEK BEAT PROMOTER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">The Greek <span>Beat Promoter</span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html" aria-current="page">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+</div></header>
+
+<main><div class="wrap">
+<h1>Privacy Policy</h1>
+<p class="lead">THE GREEK BEAT PROMOTER (“the app”) · Last updated: 12 December 2026</p>
+
+<p>This policy explains what the app accesses, how it uses and stores that information, and who it shares it with. It covers the Windows desktop application THE GREEK BEAT PROMOTER, made by the music producer THE GREEK (“the developer”, “I”), and this website.</p>
+
+<div class="box">
+<p><strong>In short:</strong> the app runs only on your own Windows PC. It talks directly to Google/YouTube (and to the other platforms you connect). Nothing is sent to the developer, there is no server run by the developer, and nothing is sold, shared for advertising, or used for analytics.</p>
+</div>
+
+<h2>1. YouTube API Services and Google</h2>
+<p>The app uses <strong>YouTube API Services</strong> to upload videos to your YouTube channel. By connecting YouTube you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
+
+<h2>2. Google user data the app accesses</h2>
+<p>When you click <em>Connect</em> next to YouTube in the app, you are asked to grant two permissions:</p>
+<table>
+  <tr><th>Permission (scope)</th><th>Data accessed</th></tr>
+  <tr><td><code>youtube.upload</code></td>
+      <td>Used only to upload new videos to your channel. The app sends the video file and the information listed in section 4.</td></tr>
+  <tr><td><code>youtube.readonly</code></td>
+      <td>(a) Once, right after you connect: your channel's <strong>title</strong> (name), read with the <code>channels.list</code> request.<br>
+          (b) For each video the app itself uploaded: its upload status, processing status, privacy status, scheduled publish time and, if YouTube rejected or failed the upload, the reason, read with the <code>videos.list</code> request.</td></tr>
+</table>
+<p>The app does <strong>not</strong> access your e-mail address, contacts, other videos, comments, subscribers, playlists, watch history, YouTube Analytics or any other Google service.</p>
+
+<h2>3. How the app uses this data</h2>
+<ul>
+  <li>Your <strong>channel title</strong> is shown in the app's settings so you can see which channel is connected. If your Google account has no YouTube channel, the app tells you and does not connect.</li>
+  <li>The <strong>status of uploaded videos</strong> is used to show you whether each video is processing, scheduled, published, private, rejected or needs your attention. The app reports a video as published only after YouTube confirms it.</li>
+  <li>The <strong>video ID and link</strong> that YouTube returns are kept so you can open the video from the app's history and so the app never uploads the same clip twice.</li>
+</ul>
+<p>Google user data is used only to provide these features. It is not used for advertising, profiling, selling, credit decisions or training of AI/machine-learning models.</p>
+
+<h2>4. Information the app sends to YouTube</h2>
+<p>When it uploads a video, the app sends to YouTube: the video file (rendered on your PC from your own beat), its title, description, tags, category, the privacy setting you chose (public, unlisted or private), an optional scheduled publish time, your “made for kids” setting, and the declarations “no paid product placement” and “no altered or synthetic content”. This content is created on your PC by the app from your settings and templates.</p>
+
+<h2>5. Sign-in, access tokens and refresh tokens</h2>
+<ul>
+  <li>Sign-in happens in your normal web browser on Google's own pages. The app never sees your Google password.</li>
+  <li>Google sends the authorization result back to the app on your own PC through a temporary local address (<code>http://127.0.0.1:&lt;port&gt;</code>). The app uses PKCE and a random “state” value to make sure the response belongs to the sign-in it started.</li>
+  <li>Google then gives the app an <strong>access token</strong> (valid for about one hour) and a <strong>refresh token</strong> (used to get new access tokens without asking you to sign in again).</li>
+  <li>These tokens, their expiry time, the date you connected, your channel title, and the OAuth client ID and client secret you entered are saved in one file on your PC: <code>%APPDATA%\GreekBeatPromoter\secrets.bin</code>.</li>
+  <li>On Windows this file is encrypted with the Windows Data Protection API (DPAPI), tied to your Windows user account. A copy of the file cannot be decrypted on another PC or by another Windows user. <strong>Limitation:</strong> DPAPI does not protect against programs running under your own Windows account, or against someone who can sign in to your Windows account.</li>
+  <li>Tokens are sent only to Google (<code>oauth2.googleapis.com</code> and <code>www.googleapis.com</code>), always over HTTPS. They are never sent to the developer or to anyone else.</li>
+  <li>The app removes tokens and secrets from its log files and from error messages it shows on screen.</li>
+</ul>
+
+<h2>6. What is stored on your PC, and for how long</h2>
+<p>All data stays on your PC. Nothing is stored by the developer.</p>
+<table>
+  <tr><th>What</th><th>Where</th><th>Kept until</th></tr>
+  <tr><td>Tokens, channel title, OAuth client ID and secret (encrypted)</td><td><code>%APPDATA%\GreekBeatPromoter\secrets.bin</code></td><td>You click <em>Disconnect</em> in the app, or delete the data (section 8).</td></tr>
+  <tr><td>Posting history: for each clip, the YouTube video ID, link, status, status messages and the title/description/tags the app generated</td><td><code>%APPDATA%\GreekBeatPromoter\history.sqlite3</code></td><td>You delete the data (section 8). The app does not delete history automatically, because it needs it to prevent duplicate uploads.</td></tr>
+  <tr><td>Log files with activity and error messages, which can include video IDs and YouTube error text</td><td><code>%APPDATA%\GreekBeatPromoter\logs\</code></td><td>Rotated automatically: at most 6 files of about 2 MB each; the oldest is overwritten.</td></tr>
+  <tr><td>Your settings</td><td><code>%APPDATA%\GreekBeatPromoter\</code></td><td>You delete the data (section 8).</td></tr>
+</table>
+<p>The app stops checking a video's status once YouTube reports a final result (or after 7 days if it still needs your attention). After that, the stored status is not refreshed.</p>
+<p>The app does not use cookies. It does not download or store copies of YouTube videos; the video files on your PC are the ones the app rendered itself.</p>
+
+<h2>7. Sharing</h2>
+<p>Google user data obtained by the app is <strong>not shared, transferred, sold or disclosed</strong> to anyone. It is not sent to the developer. The app contains no analytics, advertising or tracking code, and no third party serves content or ads in it.</p>
+<p>If you also connect Instagram, Facebook or TikTok, the app uploads the same rendered videos and generated captions to those platforms. These are created on your PC; no data received from Google or YouTube is sent to those platforms.</p>
+
+<h2>8. Revoking access and deleting your data</h2>
+<ul>
+  <li><strong>Revoke the app's access at Google</strong> at any time on the Google security settings page: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>. After that, the stored tokens stop working.</li>
+  <li><strong>Disconnect in the app:</strong> in the app's settings, click <em>Disconnect</em> next to YouTube. This deletes the stored access token, refresh token and channel title from your PC immediately. <strong>Note:</strong> Disconnect does not itself notify Google; to remove the permission at Google as well, use the link above.</li>
+  <li><strong>Delete all app data:</strong> run <em>Uninstall.bat</em> and type <code>DELETE</code> when asked, or quit the app and delete the folder <code>%APPDATA%\GreekBeatPromoter</code>. This permanently removes the tokens, history, logs and settings from your PC. It does not delete videos already published on YouTube; manage those in YouTube Studio.</li>
+</ul>
+<p>Because all data is stored only on your own PC, the developer has no copy to delete. If you have any question about this, contact me (section 11).</p>
+
+<h2>9. This website</h2>
+<p>This website is a static site hosted on GitHub Pages. It has no forms, cookies, analytics or tracking. GitHub logs visitors' IP addresses for security purposes, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+
+<h2>10. Children</h2>
+<p>The app is a tool for a music producer's own channels and is not directed at children under 13.</p>
+
+<h2>11. Changes and contact</h2>
+<p>If this policy changes, the new version will be posted on this page with a new “Last updated” date. If the app starts using Google user data in a new way, it will ask you to agree again before doing so.</p>
+<p>Questions or complaints about this policy or the app: <a href="mailto:demisbeatsk.i.booking@gmail.com">demisbeatsk.i.booking@gmail.com</a></p>
+</div></main>
+
+<footer><div class="wrap">
+  © 2026 THE GREEK · <a href="index.html">Home</a> · <a href="terms.html">Terms of Service</a><br>
+  YouTube is a trademark of Google LLC. This app is not made, endorsed or sponsored by Google or YouTube.
+</div></footer>
+</body>
+</html>
