@@ -14,12 +14,12 @@
 
 <main><div class="wrap">
 <h1>Privacy Policy</h1>
-<p class="lead">THE GREEK BEAT PROMOTER (“the app”) · Last updated: 12 December 2026</p>
+<p class="lead">THE GREEK BEAT PROMOTER (“the app”) · Last updated: 12 December 2026 (Facebook and Instagram sections added)</p>
 
 <p>This policy explains what the app accesses, how it uses and stores that information, and who it shares it with. It covers the Windows desktop application THE GREEK BEAT PROMOTER, made by the music producer THE GREEK (“the developer”, “I”), and this website.</p>
 
 <div class="box">
-<p><strong>In short:</strong> the app runs only on your own Windows PC. It talks directly to Google/YouTube (and to the other platforms you connect). Nothing is sent to the developer, there is no server run by the developer, and nothing is sold, shared for advertising, or used for analytics.</p>
+<p><strong>In short:</strong> the app runs only on your own Windows PC. It talks directly to Google/YouTube, to Meta (Facebook and Instagram) and to the other platforms you connect. Nothing is sent to the developer, there is no server run by the developer, and nothing is sold, shared for advertising, or used for analytics.</p>
 </div>
 
 <h2>1. YouTube API Services and Google</h2>
@@ -75,22 +75,41 @@
 <p>Google user data obtained by the app is <strong>not shared, transferred, sold or disclosed</strong> to anyone. It is not sent to the developer. The app contains no analytics, advertising or tracking code, and no third party serves content or ads in it.</p>
 <p>If you also connect Instagram, Facebook or TikTok, the app uploads the same rendered videos and generated captions to those platforms. These are created on your PC; no data received from Google or YouTube is sent to those platforms.</p>
 
-<h2>8. Revoking access and deleting your data</h2>
+<h2 id="meta">8. Facebook and Instagram (Meta)</h2>
+<p>If you connect Facebook and Instagram, the app uses Meta's official Graph API (Pages API, Reels Publishing API and Instagram API with Facebook Login) to post your videos to <strong>your own</strong> Facebook Page and the Instagram Professional account linked to it.</p>
+<h3>Sign-in and permissions</h3>
+<p>You sign in on Facebook's own pages in your web browser; the app never sees your Facebook password. You choose which Page (and its linked Instagram account) to share. The app asks for these permissions: <code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>instagram_basic</code>, <code>instagram_content_publish</code> and <code>business_management</code>. If you set up a Facebook Login for Business configuration, the permissions in that configuration are used instead.</p>
+<h3>Data the app accesses</h3>
+<ul>
+  <li>The list of Pages you shared: each Page's ID and name, your tasks (roles) on it, and the username and ID of the Instagram account linked to it.</li>
+  <li>An access token for the Page you choose. The temporary user token from sign-in is used only to get the Page token and is not stored.</li>
+  <li>For Instagram: your account's remaining 24-hour publishing allowance, the processing status of each uploaded video, and the link (permalink) of each published reel.</li>
+  <li>For Facebook: the upload, processing and publishing status of each reel the app uploaded.</li>
+</ul>
+<p>The app does not read your posts, comments, messages, followers, insights, friends or any other Facebook or Instagram data.</p>
+<h3>Data the app sends to Meta</h3>
+<p>The video file rendered on your PC, its caption or description (with hashtags), the Instagram Reels audio title (for example “Beat Name (Prod. THE GREEK)”), whether the reel is also shown in the Instagram feed, the cover-frame position, and for Facebook an optional scheduled publish time or “draft” state.</p>
+<h3>Storage and sharing</h3>
+<p>The Page access token, the list of Pages (names, IDs, Instagram usernames, without their tokens) and the Meta App ID, App Secret and optional Configuration ID you entered are stored in the same encrypted file as described in section 5 (<code>%APPDATA%\GreekBeatPromoter\secrets.bin</code>, Windows DPAPI). Instagram media IDs, Facebook video IDs, links and statuses are kept in the local posting history (section 6). Tokens are sent only to Meta (<code>graph.facebook.com</code>, <code>rupload.facebook.com</code>) over HTTPS and are removed from log files. Data received from Meta is not sent to the developer, sold, shared, used for advertising, or sent to any other platform, including Google or YouTube.</p>
+
+
+<h2 id="data-deletion">9. Revoking access and deleting your data</h2>
 <ul>
   <li><strong>Revoke the app's access at Google</strong> at any time on the Google security settings page: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>. After that, the stored tokens stop working.</li>
   <li><strong>Disconnect in the app:</strong> in the app's settings, click <em>Disconnect</em> next to YouTube. This deletes the stored access token, refresh token and channel title from your PC immediately. <strong>Note:</strong> Disconnect does not itself notify Google; to remove the permission at Google as well, use the link above.</li>
-  <li><strong>Delete all app data:</strong> run <em>Uninstall.bat</em> and type <code>DELETE</code> when asked, or quit the app and delete the folder <code>%APPDATA%\GreekBeatPromoter</code>. This permanently removes the tokens, history, logs and settings from your PC. It does not delete videos already published on YouTube; manage those in YouTube Studio.</li>
+  <li><strong>Facebook and Instagram:</strong> in the app, click <em>Disconnect</em> next to Instagram or Facebook. This deletes the stored Page access token and Page list from your PC immediately (Instagram and Facebook share one Meta sign-in, so both are disconnected). Disconnect does not itself notify Meta. To remove the app's access at Meta as well, open Facebook &gt; Settings &amp; privacy &gt; Settings &gt; Business integrations (or Apps and websites) and remove THE GREEK BEAT PROMOTER.</li>
+  <li><strong>Delete all app data:</strong> run <em>Uninstall.bat</em> and type <code>DELETE</code> when asked, or quit the app and delete the folder <code>%APPDATA%\GreekBeatPromoter</code>. This permanently removes the tokens, history, logs and settings from your PC. It does not delete videos already published; manage those in YouTube Studio, on your Facebook Page or in the Instagram app.</li>
 </ul>
-<p>Because all data is stored only on your own PC, the developer has no copy to delete. If you have any question about this, contact me (section 11).</p>
+<p>Because all data is stored only on your own PC, the developer has no copy to delete. If you have any question about this, contact me (section 12).</p>
 
-<h2>9. This website</h2>
+<h2>10. This website</h2>
 <p>This website is a static site hosted on GitHub Pages. It has no forms, cookies, analytics or tracking. GitHub logs visitors' IP addresses for security purposes, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
-<h2>10. Children</h2>
+<h2>11. Children</h2>
 <p>The app is a tool for a music producer's own channels and is not directed at children under 13.</p>
 
-<h2>11. Changes and contact</h2>
-<p>If this policy changes, the new version will be posted on this page with a new “Last updated” date. If the app starts using Google user data in a new way, it will ask you to agree again before doing so.</p>
+<h2>12. Changes and contact</h2>
+<p>If this policy changes, the new version will be posted on this page with a new “Last updated” date. If the app starts using Google or Meta data in a new way, it will ask you to agree again before doing so.</p>
 <p>Questions or complaints about this policy or the app: <a href="mailto:demisbeatsk.i.booking@gmail.com">demisbeatsk.i.booking@gmail.com</a></p>
 </div></main>
 
